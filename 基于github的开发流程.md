@@ -22,17 +22,15 @@ issue的三个常用的属性
 在github仓库的setting标签中，为issue设置模版。常用的两种issue：feature类型和bug类型
 * feature类型的模版
 
-**该功能解决什么问题**
-描述问题。
+**功能需求** 
+描述需求功能点
 
-**解决方案**
-A clear and concise description of what you want to happen.
+**设计方案** 
+描述该需求的设计方案。
 
-**Describe alternatives you've considered**
-A clear and concise description of any alternative solutions or features you've considered.
+**补充说明** 
+需要补充说明的内容。
 
-**Additional context**
-Add any other context or screenshots about the feature request here.
 
 * bug类型的模版
 
@@ -73,6 +71,7 @@ git checkout -b <研发分支名>
 * 在研发分支，进行编码。
 
 ### 四、代码提交
+* 查看分支状态，查看文件变更，确认提交的内容。（将不需要提交的文件类型，配置到.gitignore文件，减少diff出不必要的文件信息）
 * 代码commit之前，应该完成静态代码检测，可通过配置pre-commit脚本(位于本地仓库.git/hooks目录下)完成。
 * 规范的commit message是版本维护以及代码合并的基础。
 ```
@@ -101,7 +100,8 @@ commit msg 组成
 ```
 * 本地代码提交到远端。此处，直接提交到本人名下fork的仓库。后续通过pr合并到上游仓库。
 ```
-git pull --rebase origin <branch_name> // 合并之前先更新
+git pull --rebase origin <branch_name> // 如果有其他小伙伴同步在该分支上做开发，合并之前先更新本研发分支
+git pull --rebase upstream master // 研发分支与上游master分支同步。自检一下有没有冲突。
 git push origin <branch_name>
 ```
 
@@ -127,3 +127,4 @@ git push origin <branch_name>
 ```
 ### 七、相关issue状态更新
 pr合并后，对应issue更改为状态对应的label。比如从status/confirmed，改为status/resloved。
+
